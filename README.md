@@ -103,7 +103,7 @@ Prebuilt binaries, the Nix flake, and the NixOS and home-manager modules are cov
 ## Performance
 
 <!-- perfchart:compare -->
-Same machine, same closure (93 paths, 646 MB of NAR), same load script. GitHub ubuntu-latest runner, 2 cores, 2026-11-30.
+Same machine, same closure (93 paths, 646 MB of NAR), same load script. GitHub ubuntu-latest runner, 2 cores, 2026-12-07.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/perf/compare-dark.svg">
@@ -119,14 +119,14 @@ Stored on disk: a host store keeps the closure unpacked, a cache stores it compr
 
 | Measure | xilo | attic | harmonia | nix-serve-ng | Garage + nix copy |
 |---|--:|--:|--:|--:|--:|
-| narinfo throughput (requests/s, higher is better) | 3,187/s | 1,112/s | **3,552/s** | 1,695/s | 1,981/s |
-| NAR pull throughput (MB/s, higher is better) | 630 MB/s | 65 MB/s | **674 MB/s** | 14 MB/s | — |
-| Memory under pull load (peak RAM in use, lower is better) | 99 MiB | 112 MiB | **22 MiB** | 32 MiB | 23 MiB |
-| CPU per MB/s served (% of a core per MB/s, lower is better) | **0.29** | 2.43 | **0.29** | 8.25 | — |
-| Cold push of the closure (seconds, lower is better) | **4.8 s** | 9.6 s | — | — | 84.4 s |
+| narinfo throughput (requests/s, higher is better) | 3,139/s | 1,055/s | **3,558/s** | 1,268/s | 1,896/s |
+| NAR pull throughput (MB/s, higher is better) | 629 MB/s | 65 MB/s | **674 MB/s** | 9 MB/s | — |
+| Memory under pull load (peak RAM in use, lower is better) | 98 MiB | 154 MiB | 24 MiB | 23 MiB | **21 MiB** |
+| CPU per MB/s served (% of a core per MB/s, lower is better) | **0.28** | 2.46 | 0.29 | 11.9 | — |
+| Cold push of the closure (seconds, lower is better) | **4.1 s** | 9.7 s | — | — | 90.7 s |
 | Repeat push of the closure (seconds, lower is better) | **0.1 s** | 0.7 s | — | — | **0.1 s** |
-| Stored on disk (bytes for this closure) | 225 MB | 212 MB | 654 MB | 654 MB | 157 MB |
-| Image or closure to deploy (bytes, lower is better) | **11 MB** | 87 MB | 78 MB | 220 MB | 28 MB |
+| Stored on disk (bytes for this closure) | 226 MB | 212 MB | 655 MB | 655 MB | 157 MB |
+| Image or closure to deploy (bytes, lower is better) | **11 MB** | 87 MB | 78 MB | 219 MB | 28 MB |
 
 Bold is the best value of a measure that has a better direction; — is a target that does not do that thing.
 
