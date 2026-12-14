@@ -13,7 +13,7 @@ those is not a measurement.
 ## Against other Nix caches
 
 <!-- perfchart:compare -->
-Same machine, same closure (93 paths, 646 MB of NAR), same load script. GitHub ubuntu-latest runner, 2 cores, 2026-12-07.
+Same machine, same closure (93 paths, 646 MB of NAR), same load script. GitHub ubuntu-latest runner, 2 cores, 2026-12-14.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="perf/compare-dark.svg">
@@ -29,11 +29,11 @@ Stored on disk: a host store keeps the closure unpacked, a cache stores it compr
 
 | Measure | xilo | attic | harmonia | nix-serve-ng | Garage + nix copy |
 |---|--:|--:|--:|--:|--:|
-| narinfo throughput (requests/s, higher is better) | 3,139/s | 1,055/s | **3,558/s** | 1,268/s | 1,896/s |
-| NAR pull throughput (MB/s, higher is better) | 629 MB/s | 65 MB/s | **674 MB/s** | 9 MB/s | — |
-| Memory under pull load (peak RAM in use, lower is better) | 98 MiB | 154 MiB | 24 MiB | 23 MiB | **21 MiB** |
-| CPU per MB/s served (% of a core per MB/s, lower is better) | **0.28** | 2.46 | 0.29 | 11.9 | — |
-| Cold push of the closure (seconds, lower is better) | **4.1 s** | 9.7 s | — | — | 90.7 s |
+| narinfo throughput (requests/s, higher is better) | 3,007/s | 1,026/s | **3,504/s** | 1,256/s | 2,059/s |
+| NAR pull throughput (MB/s, higher is better) | 603 MB/s | 64 MB/s | **642 MB/s** | 9 MB/s | — |
+| Memory under pull load (peak RAM in use, lower is better) | 104 MiB | 107 MiB | 24 MiB | 25 MiB | **21 MiB** |
+| CPU per MB/s served (% of a core per MB/s, lower is better) | **0.28** | 2.45 | 0.30 | 12.1 | — |
+| Cold push of the closure (seconds, lower is better) | **4.9 s** | 10.3 s | — | — | 93.9 s |
 | Repeat push of the closure (seconds, lower is better) | **0.1 s** | 0.7 s | — | — | **0.1 s** |
 | Stored on disk (bytes for this closure) | 226 MB | 212 MB | 655 MB | 655 MB | 157 MB |
 | Image or closure to deploy (bytes, lower is better) | **11 MB** | 87 MB | 78 MB | 219 MB | 28 MB |
